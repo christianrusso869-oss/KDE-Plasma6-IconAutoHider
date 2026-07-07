@@ -8,7 +8,7 @@ A lightweight bash script for KDE Plasma 6 that automatically hides desktop icon
 ## Installation
 1. Clone the repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/christianrusso869-oss/KDE-Plasma6-IconAutoHider.git
    cd KDE-Plasma6-IconAutoHider
    chmod +x plasma_autohider.sh
    ```
