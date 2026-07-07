@@ -16,3 +16,33 @@ A lightweight bash script for KDE Plasma 6 that automatically hides desktop icon
    ```bash
    ./plasma_autohider.sh
    ```
+3. ## Autostart (Run in background)
+
+To make the script run automatically in the background when you log in, choose one of these methods:
+
+### Method 1: Via KDE System Settings (GUI)
+1. Open **System Settings** -> **Autostart**.
+2. Click **Add...** -> **Add Application Script...**.
+3. Browse and select `plasma_autohider.sh`.
+
+### Method 2: Via Systemd User Service
+1. Create a service file: `nano ~/.config/systemd/user/desktop-autohider.service`
+2. Paste the following configuration:
+   ```ini
+   [Unit]
+   Description=Icon Auto Hider for KDE Plasma 6 Wayland
+   After=graphical-session.target
+
+   [Service]
+   ExecStart=%h/.local/bin/plasma_autohider.sh
+   Restart=on-failure
+
+   [Install]
+   WantedBy=graphical-session.target
+   ```
+3. Enable and start the service:
+   ```bash
+   systemctl --user daemon-reload
+   systemctl --user enable --now desktop-autohider.service
+   ```
+
